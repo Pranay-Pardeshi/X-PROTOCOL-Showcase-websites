@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Device Previewer — Showcase</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-base: #06090e;
+            --bg-bar: rgba(13, 18, 30, 0.8);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.18);
+            --color-text-primary: #f3f4f6;
+            --color-text-secondary: #9ca3af;
+            --accent: #8b5cf6;
+            --font-sans: 'Outfit', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100vh;
+            background-color: var(--bg-base);
+            color: var(--color-text-primary);
+            font-family: var(--font-sans);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navigation Bar */
+        .preview-bar {
+            height: 70px;
+            background: var(--bg-bar);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+            z-index: 100;
+        }
+
+        .bar-left, .bar-center, .bar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.5rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .btn-back:hover {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(-2px);
+        }
+
+        /* Selector Dropdown */
+        .site-selector {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 0.5rem 2rem 0.5rem 1rem;
+            border-radius: 10px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.95rem;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            transition: var(--transition-smooth);
+        }
+        .site-selector:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: var(--border-hover);
+        }
+
+        /* Device Switchers */
+        .device-toggles {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .device-btn {
+            background: transparent;
+            border: none;
+            color: var(--color-text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .device-btn svg {
+            opacity: 0.7;
+        }
+
+        .device-btn.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+        .device-btn.active svg {
+            opacity: 1;
+        }
+
+        .device-btn:hover:not(.active) {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--color-text-secondary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+        .btn-action:hover {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-1px);
+        }
+
+        /* Simulation Canvas Frame */
+        .canvas-area {
+            flex-grow: 1;
+            width: 100%;
+            background: #020306;
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(rgba(255, 255, 255, 0.005) 1px, transparent 1px);
+            background-size: 20px 20px, 40px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+            overflow: auto;
+        }
+
+        /* Iframe Container & Bezel Styles */
+        .iframe-container {
+            width: 100%;
+            height: 100%;
+            transition: var(--transition-smooth);
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+            border-radius: 0;
+            background: #fff;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+            flex-grow: 1;
+        }
+
+        /* Device Modifiers */
+        /* Laptop/Desktop Frame */
+        .iframe-container.device-desktop {
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            border: none;
+        }
+
+        /* Tablet Frame style */
+        .iframe-container.device-tablet {
+            width: 768px;
+            height: 1024px;
+            max-height: 90%;
+            border: 12px solid #1a1a24;
+            border-radius: 32px;
+        }
+
+        /* Mobile Frame style */
+        .iframe-container.device-mobile {
+            width: 390px;
+            height: 844px;
+            max-height: 95%;
+            border: 12px solid #1a1a24;
+            border-radius: 40px;
+        }
+
+        /* Bezel accessories (like speaker / camera) */
+        .iframe-container::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 25px;
+            background: #1a1a24;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+            z-index: 10;
+            display: none;
+        }
+        
+        .iframe-container.device-mobile::after {
+            display: block; /* Show phone notch */
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Custom Cursor for preview frame */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+            transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .preview-bar {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem;
+                gap: 1rem;
+            }
+            .canvas-area {
+                padding: 0.5rem;
+            }
+            .device-toggles {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="customCursor"></div>
+
+    <!-- Preview Bar Controls -->
+    <header class="preview-bar">
+        <div class="bar-left">
+            <a href="index.html" class="btn-back">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back to Portal
+            </a>
+            
+            <select class="site-selector" id="siteSelector">
+                <option value="web1">KRONOS Estates (Real Estate)</option>
+                <option value="web2">LUMINA Curation (Housekeeping)</option>
+                <!-- [INSERT_NEW_OPTION_MARKER] -->
+            </select>
+        </div>
+
+        <div class="bar-center">
+            <div class="device-toggles">
+                <button class="device-btn active" data-device="desktop">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                    Desktop
+                </button>
+                <button class="device-btn" data-device="tablet">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                        <line x1="12" y1="18" x2="12" y2="18"></line>
+                    </svg>
+                    Tablet
+                </button>
+                <button class="device-btn" data-device="mobile">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                        <line x1="12" y1="19" x2="12" y2="19"></line>
+                    </svg>
+                    Mobile
+                </button>
+            </div>
+        </div>
+
+        <div class="bar-right">
+            <!-- Refresh Iframe -->
+            <button class="btn-action" id="refreshBtn" title="Reload Preview">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                </svg>
+            </button>
+            
+            <!-- Open Full Screen Direct Link -->
+            <a href="#" class="btn-action" id="fullscreenLink" target="_blank" title="Open Fullscreen in New Tab">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Canvas Simulation Area -->
+    <main class="canvas-area">
+        <div class="iframe-container device-desktop" id="iframeContainer">
+            <iframe id="previewIframe" src=""></iframe>
+        </div>
+    </main>
+
+    <!-- Script logic -->
+    <script>
+        const siteSelector = document.getElementById('siteSelector');
+        const deviceButtons = document.querySelectorAll('.device-btn');
+        const iframeContainer = document.getElementById('iframeContainer');
+        const previewIframe = document.getElementById('previewIframe');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const fullscreenLink = document.getElementById('fullscreenLink');
+
+        // Parse query params to load default site
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Initialize state
+        let currentSite = getQueryParam('site') || 'web1';
+        siteSelector.value = currentSite;
+
+        // Set iframe source and fullscreen link
+        function updatePreview() {
+            const sourcePath = `${currentSite}/index.html`;
+            previewIframe.src = sourcePath;
+            fullscreenLink.href = sourcePath;
+        }
+        
+        updatePreview();
+
+        // Dropdown change handler
+        siteSelector.addEventListener('change', (e) => {
+            currentSite = e.target.value;
+            const newUrl = `${window.location.pathname}?site=${currentSite}`;
+            window.history.replaceState({ path: newUrl }, '', newUrl);
+            updatePreview();
+        });
+
+        // Device toggles
+        deviceButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                deviceButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const device = btn.getAttribute('data-device');
+                iframeContainer.className = 'iframe-container';
+                
+                if (device === 'desktop') {
+                    iframeContainer.classList.add('device-desktop');
+                } else if (device === 'tablet') {
+                    iframeContainer.classList.add('device-tablet');
+                } else if (device === 'mobile') {
+                    iframeContainer.classList.add('device-mobile');
+                }
+            });
+        });
+
+        // Refresh action
+        refreshBtn.addEventListener('click', () => {
+            previewIframe.contentWindow.location.reload(true);
+        });
+
+        // Custom Cursor movement on top bar
+        const cursor = document.getElementById('customCursor');
+        const isTouch = window.matchMedia("(pointer: coarse)").matches;
+        
+        if (!isTouch) {
+            cursor.style.display = 'block';
+            window.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+
+            const hoverableElements = document.querySelectorAll('a, button, select');
+            hoverableElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.width = '36px';
+                    cursor.style.height = '36px';
+                    cursor.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+                    cursor.style.borderColor = 'rgba(255, 255, 255, 0.7)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.width = '20px';
+                    cursor.style.height = '20px';
+                    cursor.style.backgroundColor = 'transparent';
+                    cursor.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                });
+            });
+        }
+    </script>
+</body>
+</html>

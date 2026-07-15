@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Preview Portal — KRONOS & LUMINA</title>
+    <meta name="description" content="Premium web design showcase featuring KRONOS Real Estate Advisory and LUMINA Bespoke Housekeeping templates. Explore interactive client mockups.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Modern CSS Reset & Variable Tokens */
+        :root {
+            --bg-base: #080b11;
+            --bg-surface: rgba(17, 24, 39, 0.6);
+            --bg-surface-hover: rgba(23, 33, 53, 0.8);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.18);
+            
+            --color-text-primary: #f3f4f6;
+            --color-text-secondary: #9ca3af;
+            --color-text-muted: #6b7280;
+            
+            --accent-primary: #8b5cf6; /* Violet */
+            --accent-secondary: #06b6d4; /* Cyan */
+            --accent-kronos: #ffffff; /* Monochrome White */
+            --accent-lumina: #d4af37; /* Gold/Bronze */
+            
+            --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-brutal: 'Syne', sans-serif;
+            --font-serif: 'Cormorant Garamond', serif;
+            
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-card: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-base);
+            color: var(--color-text-primary);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Ambient Glow & Grid Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.15) 0%, transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.005) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.005) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Floating particles canvas */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+            transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+            display: none; /* Shown via JS if pointer is active */
+        }
+        .custom-cursor-dot {
+            width: 4px;
+            height: 4px;
+            background-color: #fff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            display: none;
+        }
+
+        /* Main Container */
+        .wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2rem 6rem 2rem;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header styling */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            background: var(--bg-surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--color-text-primary);
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .github-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+        .github-badge:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Intro */
+        .hero {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem auto;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+        }
+
+        .tagline {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #a78bfa, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Grid Showcase Container */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+        }
+
+        @media (max-width: 1024px) {
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Premium Showcase Card */
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-card);
+            position: relative;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(255, 255, 255, 0.05), transparent 40%);
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-hover);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Card Preview Zone (Custom CSS-only Mockup) */
+        .card-preview {
+            height: 280px;
+            position: relative;
+            background: #111827;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+        }
+
+        /* Specific Visual Mockups */
+        /* KRONOS Mockup Elements */
+        .mockup-kronos {
+            background: #0d0d0d;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+            position: relative;
+            font-family: var(--font-brutal);
+            justify-content: space-between;
+        }
+        .mockup-kronos .header-line {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 0.5rem;
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+        .mockup-kronos .center-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -2px;
+            line-height: 0.9;
+            margin: 1.5rem 0;
+            transition: transform 0.5s ease;
+        }
+        .mockup-kronos .bottom-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+        }
+        .mockup-kronos .square-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 80px;
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            color: #888;
+        }
+        .mockup-kronos .square-box.filled {
+            background: #fff;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .card:hover .mockup-kronos .center-title {
+            transform: scale(1.05);
+        }
+
+        /* LUMINA Mockup Elements */
+        .mockup-lumina {
+            background: #181715; 
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+            position: relative;
+            font-family: var(--font-serif);
+            justify-content: space-between;
+            color: #ebdcb9; 
+        }
+        .mockup-lumina .header-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            border-bottom: 1px solid rgba(235, 220, 185, 0.15);
+            padding-bottom: 0.5rem;
+        }
+        .mockup-lumina .center-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-style: italic;
+            font-weight: 400;
+            color: #ebdcb9;
+            margin: 1.5rem 0;
+            transition: transform 0.5s ease;
+        }
+        .mockup-lumina .bottom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .mockup-lumina .circle-graphic {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 1px solid rgba(235, 220, 185, 0.3);
+            background: radial-gradient(circle, rgba(235, 220, 185, 0.1) 0%, transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mockup-lumina .text-block {
+            font-family: var(--font-sans);
+            font-size: 0.55rem;
+            max-width: 180px;
+            line-height: 1.5;
+            color: #c9bca0;
+        }
+        .card:hover .mockup-lumina .center-title {
+            transform: scale(1.05);
+        }
+
+        /* Card Content Area */
+        .card-body {
+            padding: 2.2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            z-index: 2;
+        }
+
+        .card-badge {
+            align-self: flex-start;
+            padding: 0.35rem 0.85rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+        
+        .badge-kronos {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .badge-lumina {
+            background: rgba(212, 175, 55, 0.1);
+            color: #e5c158;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .card-desc {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        /* Tech Badges List */
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* Card Action Buttons */
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.5rem;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #ffffff;
+            color: #080b11;
+        }
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-text-primary);
+            border: 1px solid var(--border-color);
+        }
+        .btn-outline:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateY(-2px);
+        }
+
+        .card-kronos .btn-primary {
+            background: #ffffff;
+            color: #000000;
+        }
+        .card-kronos .btn-primary:hover {
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.15);
+        }
+
+        .card-lumina .btn-primary {
+            background: #d4af37;
+            color: #181715;
+        }
+        .card-lumina .btn-primary:hover {
+            background: #e2c050;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Quick Info / Instructions for Deployment */
+        .info-panel {
+            background: rgba(17, 24, 39, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+        }
+
+        .info-panel h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-panel h3::before {
+            content: '🚀';
+            font-size: 1.3rem;
+        }
+
+        .info-panel p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 1.25rem;
+            border-radius: 16px;
+        }
+
+        .step-num {
+            font-weight: 800;
+            color: var(--accent-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            line-height: 1.4;
+        }
+
+        /* --- Floating Action Button (FAB) --- */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border: none;
+            padding: 1rem 1.75rem;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+            z-index: 50;
+            transition: var(--transition-smooth);
+        }
+        .fab:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.6);
+        }
+
+        /* --- Slide-Over Admin Sidebar Panel --- */
+        .admin-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .admin-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .admin-sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: rgba(10, 15, 30, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-left: 1px solid var(--border-color);
+            box-shadow: -20px 0 50px rgba(0, 0, 0, 0.6);
+            z-index: 1001;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            color: #fff;
+            overflow-y: auto;
+        }
+        .admin-sidebar.active {
+            transform: translateX(0);
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #fff, var(--color-text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-close {
+            background: transparent;
+            border: none;
+            color: var(--color-text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .btn-close:hover {
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: #fff;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+            outline: none;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            margin-top: 0.25rem;
+        }
+        .checkbox-label input {
+            width: auto;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        /* File Upload area */
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.01);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--accent-secondary);
+            background: rgba(6, 182, 212, 0.05);
+        }
+        
+        .upload-area svg {
+            color: var(--color-text-secondary);
+            margin-bottom: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+        .upload-area:hover svg {
+            color: var(--accent-secondary);
+            transform: translateY(-2px);
+        }
+
+        .upload-area input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-status {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        /* Terminal Console */
+        .terminal-panel {
+            background: #04060b;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            height: 150px;
+            overflow-y: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: #10b981; /* green */
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+        .terminal-panel.active {
+            display: block;
+        }
+        .terminal-line {
+            margin-bottom: 0.25rem;
+            line-height: 1.4;
+        }
+        .terminal-line.error {
+            color: #ef4444;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #fff;
+            font-weight: 700;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2);
+            text-align: center;
+        }
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding-top: 4rem;
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.85rem;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+        }
+
+        /* Keyframes */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .wrapper {
+                padding: 1rem 1rem 4rem 1rem;
+            }
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+                padding: 1.25rem;
+            }
+            .github-badge {
+                width: 100%;
+                justify-content: center;
+            }
+            .card-actions {
+                grid-template-columns: 1fr;
+            }
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .admin-sidebar {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="custom-cursor-dot" id="customCursorDot"></div>
+
+    <!-- Particle Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="wrapper">
+        <!-- Header -->
+        <header>
+            <a href="#" class="brand">
+                <div class="brand-icon">S</div>
+                <span class="brand-name">Studio Showcase</span>
+            </a>
+            <a href="https://github.com" target="_blank" class="github-badge" id="githubLink">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                Deploy to GitHub
+            </a>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <span class="tagline">Showcase & Client Preview</span>
+            <h1>Curated Web Experiences</h1>
+            <p>Select a design preview below to experience the responsive layout, micro-interactions, and bespoke components crafted for our estate collections.</p>
+        </section>
+
+        <!-- Showcase Grid -->
+        <main class="showcase-grid" id="showcaseGrid">
+            
+            <!-- KRONOS Card -->
+            <article class="card card-kronos" id="cardKronos">
+                <div class="card-preview">
+                    <div class="mockup-kronos">
+                        <div class="header-line">
+                            <span>KRONOS ADVISORY</span>
+                            <span>INDEX // 01</span>
+                        </div>
+                        <div class="center-title">
+                            K R O N O S
+                        </div>
+                        <div class="bottom-grid">
+                            <div class="square-box">PRIVATE ESTATE PREVIEWS</div>
+                            <div class="square-box filled">BRUTALIST</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <span class="card-badge badge-kronos">Advisory Template</span>
+                    <h2>KRONOS Estates</h2>
+                    <p class="card-desc">A premium minimalist real estate advisory template featuring glassmorphic property listings, interactive valuation tools, and bold brutalist-inspired typography.</p>
+                    
+                    <div class="tech-list">
+                        <span class="tech-badge">Syne Font</span>
+                        <span class="tech-badge">Glassmorphism</span>
+                        <span class="tech-badge">Interactive Widgets</span>
+                        <span class="tech-badge">Custom Cursor</span>
+                        <span class="tech-badge">Monochrome</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="preview.html?site=web1" class="btn btn-primary">Interactive Demo</a>
+                        <a href="web1/index.html" class="btn btn-outline" target="_blank">Direct Link</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- LUMINA Card -->
+            <article class="card card-lumina" id="cardLumina">
+                <div class="card-preview">
+                    <div class="mockup-lumina">
+                        <div class="header-line">
+                            <span>LUMINA CURATION</span>
+                            <span>EDITION // 2026</span>
+                        </div>
+                        <div class="center-title">
+                            LUMINA
+                        </div>
+                        <div class="bottom-row">
+                            <div class="circle-graphic">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 3v18M3 12h18M5.636 5.636l12.728 12.728M5.636 18.364L18.364 5.636" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="text-block">Bespoke estate housekeeping, fine details, and editorial transformations.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <span class="card-badge badge-lumina">Quiet Luxury</span>
+                    <h2>LUMINA Curation</h2>
+                    <p class="card-desc">An elegant editorial template designed for high-end estate curation and housekeeping. Includes service pricing calculators and fine organic micro-animations.</p>
+                    
+                    <div class="tech-list">
+                        <span class="tech-badge">Editorial Typography</span>
+                        <span class="tech-badge">Warm Sand/Sage Palette</span>
+                        <span class="tech-badge">Booking Inquiry Calculator</span>
+                        <span class="tech-badge">Before/After Widget</span>
+                        <span class="tech-badge">Smooth Scroll</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="preview.html?site=web2" class="btn btn-primary">Interactive Demo</a>
+                        <a href="web2/index.html" class="btn btn-outline" target="_blank">Direct Link</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- [INSERT_NEW_CARD_MARKER] -->
+        </main>
+
+        <!-- Deployment Info Panel -->
+        <section class="info-panel">
+            <h3>Publishing to GitHub Pages</h3>
+            <p>Both showcase websites have been fully prepared for GitHub Pages hosting. Once you push this directory to a GitHub repository, follow these quick steps to launch the preview portal online:</p>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <div class="step-title">Initialize & Push</div>
+                    <div class="step-desc">Commit all files at the root level and push to your new GitHub repository.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <div class="step-title">Configure Pages</div>
+                    <div class="step-desc">Go to Repository settings -> Pages. Select "Deploy from a branch" and set the branch to "main" (or "master").</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <div class="step-title">Share the Link</div>
+                    <div class="step-desc">Within minutes, GitHub will publish your portal at: https://&lt;username&gt;.github.io/&lt;repository&gt;/</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Studio Portfolio Showcase. Handcrafted for maximum client engagement.</p>
+        </footer>
+    </div>
+
+    <!-- Floating Action Button (FAB) -->
+    <button class="fab" id="openAdminBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Add Web Showcase
+    </button>
+
+    <!-- Admin Slide-Over Side Panel -->
+    <div class="admin-backdrop" id="adminBackdrop"></div>
+    <div class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-header">
+            <h2>Add Website Showcase</h2>
+            <button class="btn-close" id="closeAdminBtn">&times;</button>
+        </div>
+
+        <form id="uploadForm" onsubmit="event.preventDefault(); handleShowcaseSubmit();">
+            
+            <!-- GitHub Credentials -->
+            <div class="form-group">
+                <label for="ghToken">GitHub Personal Access Token (PAT)</label>
+                <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="ghRepo">Repository Path</label>
+                    <input type="text" id="ghRepo" placeholder="username/repo-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="ghBranch">Branch NameLabel</label>
+                    <input type="text" id="ghBranch" value="main" placeholder="main">
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 2rem;">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="saveCreds" checked>
+                    Save credentials in this browser locally
+                </label>
+            </div>
+
+            <!-- New Site Specifications -->
+            <div class="form-group">
+                <label for="webFolder">Website ID / Folder Name</label>
+                <input type="text" id="webFolder" placeholder="e.g. web3 (alphanumeric only)" pattern="^[a-zA-Z0-9-_]+$" required>
+            </div>
+
+            <div class="form-group">
+                <label for="webName">Website Display Name</label>
+                <input type="text" id="webName" placeholder="e.g. Creative Studio V3" required>
+            </div>
+
+            <div class="form-group">
+                <label for="webDesc">Short Description</label>
+                <textarea id="webDesc" rows="3" placeholder="Describe the template style, widgets, and aesthetics..." required></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="webBadge">Category Badge</label>
+                    <input type="text" id="webBadge" placeholder="e.g. Agency, SaaS" value="Custom Template">
+                </div>
+                <div class="form-group">
+                    <label for="webTechs">Tech Stack (comma separated)</label>
+                    <input type="text" id="webTechs" placeholder="e.g. HTML5, CSS3, ES6" value="HTML5, CSS3, JS">
+                </div>
+            </div>
+
+            <!-- Folder Select Drop Zone -->
+            <div class="form-group">
+                <label>Website Folder Files</label>
+                <div class="upload-area" id="dropZone">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin: 0 auto 0.5rem auto; display:block;">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        <line x1="12" y1="11" x2="12" y2="17"></line>
+                        <line x1="9" y1="14" x2="15" y2="14"></line>
+                    </svg>
+                    <span class="upload-status" id="uploadStatus">Click to choose website folder</span>
+                    <!-- Webkitdirectory accepts folder selection directly -->
+                    <input type="file" id="folderUpload" webkitdirectory directory multiple required>
+                </div>
+            </div>
+
+            <!-- Terminal Output Log -->
+            <div class="terminal-panel" id="terminalPanel"></div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Commit & Push to GitHub</button>
+        </form>
+    </div>
+
+    <!-- Background Logic & Particle Animation script -->
+    <script>
+        // Custom Cursor movement
+        const cursor = document.getElementById('customCursor');
+        const cursorDot = document.getElementById('customCursorDot');
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let cursorX = 0;
+        let cursorY = 0;
+        
+        // Detect if pointer device is touch or fine mouse
+        const isTouch = window.matchMedia("(pointer: coarse)").matches;
+        
+        if (!isTouch) {
+            cursor.style.display = 'block';
+            cursorDot.style.display = 'block';
+            
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                cursorDot.style.left = mouseX + 'px';
+                cursorDot.style.top = mouseY + 'px';
+            });
+            
+            function animateCursor() {
+                let dx = mouseX - cursorX;
+                let dy = mouseY - cursorY;
+                
+                cursorX += dx * 0.15;
+                cursorY += dy * 0.15;
+                
+                cursor.style.left = cursorX + 'px';
+                cursor.style.top = cursorY + 'px';
+                
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+            
+            const interactiveElements = document.querySelectorAll('a, button, .card, input, textarea');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.width = '36px';
+                    cursor.style.height = '36px';
+                    cursor.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+                    cursor.style.borderColor = 'rgba(255, 255, 255, 0.7)';
+                });
+                
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.width = '20px';
+                    cursor.style.height = '20px';
+                    cursor.style.backgroundColor = 'transparent';
+                    cursor.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                });
+            });
+        }
+
+        // Spotlight Card Effect
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Auto-configure the GitHub Link
+        const githubLink = document.getElementById('githubLink');
+        const currentUrl = window.location.href;
+        if (currentUrl.includes('github.io')) {
+            const parts = currentUrl.split('/');
+            const username = parts[2].split('.')[0];
+            const repo = parts[3];
+            githubLink.href = `https://github.com/${username}/${repo}`;
+        }
+
+        // --- Interactive Particle Background ---
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const maxParticles = 40;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.y > canvas.height) this.y = 0;
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < maxParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        // ============================================
+        // ADMIN SIDEBAR & UPLOADER ENGINE LOGIC
+        // ============================================
+        
+        const openAdminBtn = document.getElementById('openAdminBtn');
+        const closeAdminBtn = document.getElementById('closeAdminBtn');
+        const adminBackdrop = document.getElementById('adminBackdrop');
+        const adminSidebar = document.getElementById('adminSidebar');
+        const folderUpload = document.getElementById('folderUpload');
+        const uploadStatus = document.getElementById('uploadStatus');
+        const terminalPanel = document.getElementById('terminalPanel');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Restore Credentials from LocalStorage on load
+        window.addEventListener('load', () => {
+            const savedToken = localStorage.getItem('gh_token');
+            const savedRepo = localStorage.getItem('gh_repo');
+            const savedBranch = localStorage.getItem('gh_branch');
+
+            if (savedToken) document.getElementById('ghToken').value = savedToken;
+            if (savedRepo) document.getElementById('ghRepo').value = savedRepo;
+            if (savedBranch) document.getElementById('ghBranch').value = savedBranch;
+        });
+
+        // Open Sidebar
+        openAdminBtn.addEventListener('click', () => {
+            adminBackdrop.classList.add('active');
+            adminSidebar.classList.add('active');
+        });
+
+        // Close Sidebar
+        const closeSidebar = () => {
+            adminBackdrop.classList.remove('active');
+            adminSidebar.classList.remove('active');
+            terminalPanel.classList.remove('active');
+            terminalPanel.innerHTML = '';
+        };
+        closeAdminBtn.addEventListener('click', closeSidebar);
+        adminBackdrop.addEventListener('click', closeSidebar);
+
+        // Folder selection status display
+        folderUpload.addEventListener('change', (e) => {
+            const filesCount = e.target.files.length;
+            if (filesCount > 0) {
+                // Find root uploaded folder name
+                const rootName = e.target.files[0].webkitRelativePath.split('/')[0];
+                uploadStatus.innerHTML = `Selected <b>${filesCount} files</b> from folder <i>"${rootName}"</i>`;
+                
+                // Autopopulate display name & folder name if empty
+                const formattedName = rootName.replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+                const formattedId = rootName.toLowerCase().replace(/[^a-z0-9-_]/g, '');
+                
+                if (!document.getElementById('webName').value) document.getElementById('webName').value = formattedName;
+                if (!document.getElementById('webFolder').value) document.getElementById('webFolder').value = formattedId;
+            } else {
+                uploadStatus.innerText = 'Click to choose website folder';
+            }
+        });
+
+        // Terminal Log helper
+        function consoleLog(message, isError = false) {
+            const line = document.createElement('div');
+            line.className = `terminal-line ${isError ? 'error' : ''}`;
+            line.innerText = `> ${message}`;
+            terminalPanel.appendChild(line);
+            terminalPanel.scrollTop = terminalPanel.scrollHeight;
+        }
+
+        // File reader to Base64 utility
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => {
+                    // Extract base64 part
+                    const base64 = reader.result.split(',')[1];
+                    resolve(base64);
+                };
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        // Main deployment pipeline triggering API transactions with GitHub
+        async function handleShowcaseSubmit() {
+            const token = document.getElementById('ghToken').value.trim();
+            const repoPath = document.getElementById('ghRepo').value.trim();
+            const branch = document.getElementById('ghBranch').value.trim() || 'main';
+            
+            const folderName = document.getElementById('webFolder').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+            const displayName = document.getElementById('webName').value.trim();
+            const desc = document.getElementById('webDesc').value.trim();
+            const badge = document.getElementById('webBadge').value.trim() || 'Custom';
+            const techs = document.getElementById('webTechs').value.trim() || 'HTML5, CSS3, JS';
+            const files = Array.from(folderUpload.files);
+
+            if (!token || !repoPath || !folderName || !displayName || files.length === 0) {
+                alert("Missing parameters. Make sure your GitHub token, repo, and website folder are filled in.");
+                return;
+            }
+
+            // Save credentials if checked
+            if (document.getElementById('saveCreds').checked) {
+                localStorage.setItem('gh_token', token);
+                localStorage.setItem('gh_repo', repoPath);
+                localStorage.setItem('gh_branch', branch);
+            } else {
+                localStorage.removeItem('gh_token');
+                localStorage.removeItem('gh_repo');
+                localStorage.removeItem('gh_branch');
+            }
+
+            // Lock UI & Open Terminal Log
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Deploying Showcase...";
+            terminalPanel.classList.add('active');
+            terminalPanel.innerHTML = '';
+            
+            consoleLog("Initializing website upload workflow...");
+
+            const apiBase = "https://api.github.com";
+            const headers = {
+                "Authorization": `token ${token}`,
+                "Accept": "application/vnd.github.v3+json",
+                "Content-Type": "application/json"
+            };
+
+            try {
+                // 1. Read files and transform paths
+                consoleLog(`Processing local files (Total count: ${files.length})...`);
+                const uploadedFiles = [];
+                for (let file of files) {
+                    const relativePath = file.webkitRelativePath;
+                    const pathSegments = relativePath.split('/');
+                    pathSegments.shift(); // strip original directory
+                    
+                    const destinationPath = `${folderName}/${pathSegments.join('/')}`;
+                    const base64Content = await fileToBase64(file);
+                    
+                    uploadedFiles.push({
+                        path: destinationPath,
+                        content: base64Content
+                    });
+                }
+                consoleLog("All local files read and buffered into memory.");
+
+                // 2. Fetch latest commits on remote branch to get Tree reference
+                consoleLog(`Retrieving branch details for "${branch}"...`);
+                const refRes = await fetch(`${apiBase}/repos/${repoPath}/git/ref/heads/${branch}`, { headers });
+                
+                if (!refRes.ok) {
+                    throw new Error(`Failed to contact repository. HTTP Status: ${refRes.status}. Double-check repo path, token privileges, and branch name.`);
+                }
+                
+                const refData = await refRes.json();
+                const latestCommitSha = refData.object.sha;
+                consoleLog(`Target commit head: ${latestCommitSha}`);
+
+                const commitRes = await fetch(`${apiBase}/repos/${repoPath}/git/commits/${latestCommitSha}`, { headers });
+                const commitData = await commitRes.json();
+                const baseTreeSha = commitData.tree.sha;
+                consoleLog(`Parent tree pointer resolved: ${baseTreeSha}`);
+
+                // 3. Fetch current index.html & preview.html contents to inject markers
+                consoleLog("Fetching index.html from remote repository...");
+                const indexRes = await fetch(`${apiBase}/repos/${repoPath}/contents/index.html?ref=${branch}`, { headers });
+                if (!indexRes.ok) {
+                    throw new Error("index.html not found in remote repository. If this is a new repository, please upload your initial project files (including index.html, preview.html, web1/ and web2/) to GitHub first. Otherwise, check that Repository Path and Branch Name are spelled correctly.");
+                }
+                const indexData = await indexRes.json();
+                const indexHtml = atob(indexData.content.replace(/\s/g, ''));
+
+                consoleLog("Fetching preview.html from remote repository...");
+                const previewRes = await fetch(`${apiBase}/repos/${repoPath}/contents/preview.html?ref=${branch}`, { headers });
+                if (!previewRes.ok) {
+                    throw new Error("preview.html not found in remote repository. If this is a new repository, please upload your initial project files (including index.html, preview.html, web1/ and web2/) to GitHub first. Otherwise, check that Repository Path and Branch Name are spelled correctly.");
+                }
+                const previewData = await previewRes.json();
+                const previewHtml = atob(previewData.content.replace(/\s/g, ''));
+
+                // 4. Modify HTML source text with new node payloads
+                consoleLog("Generating card mockup node & selector option element...");
+                const cardMarker = '<!-- [INSERT_NEW_CARD_MARKER] -->';
+                const optionMarker = '<!-- [INSERT_NEW_OPTION_MARKER] -->';
+
+                if (!indexHtml.includes(cardMarker)) {
+                    throw new Error("Target marker '<!-- [INSERT_NEW_CARD_MARKER] -->' was not found in remote index.html.");
+                }
+                if (!previewHtml.includes(optionMarker)) {
+                    throw new Error("Target marker '<!-- [INSERT_NEW_OPTION_MARKER] -->' was not found in remote preview.html.");
+                }
+
+                const newCardMarkup = `
+            <!-- ${displayName} Card -->
+            <article class="card card-custom" id="card-${folderName}">
+                <div class="card-preview">
+                    <div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-weight:800; font-size:1.8rem; background:#121824; font-family:var(--font-sans); color:#fff; border-bottom:1px solid rgba(255,255,255,0.05);">
+                        ${displayName.toUpperCase()}
+                    </div>
+                </div>
+                <div class="card-body">
+                    <span class="card-badge" style="background:rgba(139,92,246,0.1); color:#a78bfa; border:1px solid rgba(139,92,246,0.25);">${badge}</span>
+                    <h2>${displayName}</h2>
+                    <p class="card-desc">${desc}</p>
+                    
+                    <div class="tech-list">
+                        ${techs.split(',').map(t => `<span class="tech-badge">${t.trim()}</span>`).join('\n                        ')}
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="preview.html?site=${folderName}" class="btn btn-primary" style="background:#8b5cf6; color:#fff;">Interactive Demo</a>
+                        <a href="${folderName}/index.html" class="btn btn-outline" target="_blank">Direct Link</a>
+                    </div>
+                </div>
+            </article>`;
+
+                const newOptionMarkup = `<option value="${folderName}">${displayName}</option>`;
+
+                const updatedIndex = indexHtml.replace(cardMarker, newCardMarkup + '\n            ' + cardMarker);
+                const updatedPreview = previewHtml.replace(optionMarker, newOptionMarkup + '\n    ' + optionMarker);
+
+                // 5. Build Git Tree Blobs sequentially
+                const treeItems = [];
+
+                // Upload modified portal index
+                consoleLog("Uploading updated index.html to GitHub...");
+                const indexBlobRes = await fetch(`${apiBase}/repos/${repoPath}/git/blobs`, {
+                    method: "POST",
+                    headers,
+                    body: JSON.stringify({
+                        content: btoa(unescape(encodeURIComponent(updatedIndex))),
+                        encoding: "base64"
+                    })
+                });
+                const indexBlobData = await indexBlobRes.json();
+                treeItems.push({
+                    path: "index.html",
+                    mode: "100644",
+                    type: "blob",
+                    sha: indexBlobData.sha
+                });
+
+                // Upload modified preview page
+                consoleLog("Uploading updated preview.html to GitHub...");
+                const previewBlobRes = await fetch(`${apiBase}/repos/${repoPath}/git/blobs`, {
+                    method: "POST",
+                    headers,
+                    body: JSON.stringify({
+                        content: btoa(unescape(encodeURIComponent(updatedPreview))),
+                        encoding: "base64"
+                    })
+                });
+                const previewBlobData = await previewBlobRes.json();
+                treeItems.push({
+                    path: "preview.html",
+                    mode: "100644",
+                    type: "blob",
+                    sha: previewBlobData.sha
+                });
+
+                // Upload all website folder assets as blobs
+                consoleLog("Creating repository blobs for folder files...");
+                for (let i = 0; i < uploadedFiles.length; i++) {
+                    const fileObj = uploadedFiles[i];
+                    consoleLog(`[Blob ${i+1}/${uploadedFiles.length}] Uploading: ${fileObj.path}`);
+                    
+                    const blobRes = await fetch(`${apiBase}/repos/${repoPath}/git/blobs`, {
+                        method: "POST",
+                        headers,
+                        body: JSON.stringify({
+                            content: fileObj.content,
+                            encoding: "base64"
+                        })
+                    });
+                    
+                    if (!blobRes.ok) throw new Error(`Blob writing failed for file: ${fileObj.path}`);
+                    const blobData = await blobRes.json();
+                    
+                    treeItems.push({
+                        path: fileObj.path,
+                        mode: "100644",
+                        type: "blob",
+                        sha: blobData.sha
+                    });
+                }
+
+                // 6. Create Git Tree
+                consoleLog("Compiling new virtual Git Tree structure...");
+                const newTreeRes = await fetch(`${apiBase}/repos/${repoPath}/git/trees`, {
+                    method: "POST",
+                    headers,
+                    body: JSON.stringify({
+                        base_tree: baseTreeSha,
+                        tree: treeItems
+                    })
+                });
+                if (!newTreeRes.ok) throw new Error("Failed to construct the virtual Git tree.");
+                const newTreeData = await newTreeRes.json();
+                const newTreeSha = newTreeData.sha;
+                consoleLog(`Git Tree compiled successfully: ${newTreeSha}`);
+
+                // 7. Write Commit
+                consoleLog("Signing & generating new Commit...");
+                const commitMessage = `feat: register new template showcase ${displayName} and rebuild selectors`;
+                const createCommitRes = await fetch(`${apiBase}/repos/${repoPath}/git/commits`, {
+                    method: "POST",
+                    headers,
+                    body: JSON.stringify({
+                        message: commitMessage,
+                        tree: newTreeSha,
+                        parents: [latestCommitSha]
+                    })
+                });
+                if (!createCommitRes.ok) throw new Error("Failed to seal the new commit.");
+                const newCommitData = await createCommitRes.json();
+                const newCommitSha = newCommitData.sha;
+                consoleLog(`Commit generated successfully: ${newCommitSha}`);
+
+                // 8. Patch reference (push to branch)
+                consoleLog(`Pushing commit to branch: refs/heads/${branch}...`);
+                const pushRefRes = await fetch(`${apiBase}/repos/${repoPath}/git/refs/heads/${branch}`, {
+                    method: "PATCH",
+                    headers,
+                    body: JSON.stringify({
+                        sha: newCommitSha,
+                        force: false
+                    })
+                });
+                if (!pushRefRes.ok) throw new Error("Branch reference updates failed. Commit could not be pushed.");
+                consoleLog("Branch references updated! PUSH COMPLETED.");
+
+                consoleLog("🎉 SITE DEPLOYED SUCCESSFULLY TO GITHUB REPO!");
+                consoleLog("Vercel will begin rebuilding your production workspace within seconds.");
+                consoleLog("This sidebar will refresh in 2 seconds...");
+                
+                alert(`Perfect! ${displayName} has been pushed to GitHub. Check Vercel Dashboard for deployment status.`);
+                setTimeout(() => {
+                    closeSidebar();
+                    window.location.reload();
+                }, 2000);
+
+            } catch (err) {
+                consoleLog(`Fatal Error: ${err.message}`, true);
+                alert(`Deployment failed: ${err.message}`);
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Commit & Push to GitHub";
+            }
+        }
+    </script>
+</body>
+</html>

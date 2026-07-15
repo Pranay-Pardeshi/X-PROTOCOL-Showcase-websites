@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRONOS — Private Real Estate Advisory & Brutalist Estates</title>
+    <meta name="description" content="A premium minimalist real estate advisory template featuring glassmorphic property listings, valuation widgets, and monochrome aesthetics.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="custom-cursor-dot" id="customCursorDot"></div>
+
+    <!-- Background Decorative Elements -->
+    <div class="bg-elements">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <div class="bg-circle circle-3"></div>
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scrollProgress"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="glass-nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-dot"></span>
+                K R O N O S
+            </a>
+            <nav class="nav-links">
+                <a href="#hero" class="nav-link active">Advisory</a>
+                <a href="#manager" class="nav-link">Manager</a>
+                <a href="#listings" class="nav-link">Listings</a>
+                <a href="#lab" class="nav-link">Interactive Lab</a>
+                <a href="#contact" class="nav-link">Consultation</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="#contact" class="btn btn-nav btn-glass">Book Viewing</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner glass-panel">
+            <a href="#hero" class="mobile-link">Advisory</a>
+            <a href="#manager" class="mobile-link">Manager</a>
+            <a href="#listings" class="mobile-link">Listings</a>
+            <a href="#lab" class="mobile-link">Interactive Lab</a>
+            <a href="#contact" class="mobile-link">Consultation</a>
+            <a href="#contact" class="btn btn-primary btn-mobile-cta">Book Viewing</a>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge-wrapper fade-in">
+                        <span class="glass-badge">
+                            <span class="pulse-dot"></span>
+                            ACTIVE ADVISORY
+                        </span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="title-row"><span class="title-word">ACQUIRING</span></span>
+                        <span class="title-row"><span class="title-word outline-text">PHYSICAL</span></span>
+                        <span class="title-row"><span class="title-word">MONOLITHS</span></span>
+                    </h1>
+                    <p class="hero-desc fade-in">
+                        Private real estate brokerage and curation of brutalist concrete estates, raw penthouses, and architectural landmarks for private collectors.
+                    </p>
+                    <div class="hero-btns fade-in">
+                        <a href="#listings" class="btn btn-primary">
+                            View Portfolio
+                            <svg class="btn-icon" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                        <a href="#lab" class="btn btn-glass">
+                            Valuate Estate
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Main Glass Showcase Card in Hero -->
+                <div class="hero-visual fade-in">
+                    <div class="perspective-container">
+                        <div class="tilt-card glass-card" id="heroTiltCard">
+                            <div class="card-glass-shine"></div>
+                            <div class="card-image-wrapper">
+                                <img src="assets/brutalist_villa.jpg" alt="Villa Brutale Exterior" class="parallax-img" id="heroParallaxImg">
+                                <div class="image-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <span class="card-tag">EXCLUSIVE INSTRUCTION</span>
+                                <h3 class="card-title">VILLA BRUTALE</h3>
+                                <p class="card-desc">An outstanding concrete monolithic pavilion, overlooking the Alpine range. Hand-carved board-formed details, floor-to-ceiling glass panel facades.</p>
+                                <div class="card-footer">
+                                    <span class="read-more">View Private Ledger</span>
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-down-hint">
+                <span class="mouse-icon">
+                    <span class="wheel"></span>
+                </span>
+                <span class="hint-text">Scroll to explore</span>
+            </div>
+        </section>
+
+        <!-- Real Estate Manager Section (Bento Grid) -->
+        <section id="manager" class="about-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">THE BROKERAGE</span>
+                    <h2 class="section-title">MARC KRONOS</h2>
+                </div>
+                
+                <!-- Bento Grid Layout -->
+                <div class="bento-grid">
+                    <!-- Bento Item 1: Profile Statement Card -->
+                    <div class="bento-item bento-large glass-card reveal-on-scroll">
+                        <div class="bento-bg-img" style="background-image: url('assets/luxury_interior.jpg')"></div>
+                        <div class="bento-content-wrap">
+                            <div class="bento-top">
+                                <span class="bento-badge">PRINCIPAL ADVISOR</span>
+                            </div>
+                            <div class="bento-bottom">
+                                <h3 class="bento-title">Subtractive Luxury</h3>
+                                <p class="bento-desc">“We view properties as liveable sculptures. Our mission is to represent architectural achievements, catering exclusively to individuals who values raw, minimalist design over superficial ornament.”</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bento Item 2: Stat Card 1 -->
+                    <div class="bento-item bento-stat glass-card reveal-on-scroll">
+                        <div class="bento-content-wrap">
+                            <span class="bento-icon">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            </span>
+                            <div class="stat-number" data-target="2400">0</div>
+                            <div class="stat-label">Transactions Value ($M)</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bento Item 3: Stat Card 2 -->
+                    <div class="bento-item bento-stat glass-card reveal-on-scroll">
+                        <div class="bento-content-wrap">
+                            <span class="bento-icon">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                            </span>
+                            <div class="stat-number" data-target="180">0</div>
+                            <div class="stat-label">Space Curation (K Sqm)</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bento Item 4: Asset Categories -->
+                    <div class="bento-item bento-medium glass-card reveal-on-scroll">
+                        <div class="bento-content-wrap">
+                            <h3 class="bento-title">Acquisition Focus</h3>
+                            <p class="bento-desc">Specialized curation in concrete architecture, monolithic lines, and frosted transparency elements.</p>
+                            <div class="capabilities-grid">
+                                <span class="capability-tag">Brutalist Villas</span>
+                                <span class="capability-tag">Raw Penthouses</span>
+                                <span class="capability-tag">Glass Pavilions</span>
+                                <span class="capability-tag">Concrete Office Monoliths</span>
+                                <span class="capability-tag">Historic Landmarks</span>
+                                <span class="capability-tag">Monochrome Design</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bento Item 5: Light/Dark Contrast Slider Card -->
+                    <div class="bento-item bento-slider-card glass-card reveal-on-scroll">
+                        <div class="bento-content-wrap">
+                            <h3 class="bento-title">Contrast Contrast</h3>
+                            <p class="bento-desc">Interact with the slider below to shift the balance between light and shadow on raw concrete.</p>
+                            <div class="contrast-slider-container">
+                                <div class="contrast-preview-box">
+                                    <div class="contrast-overlay-light"></div>
+                                    <div class="contrast-overlay-dark"></div>
+                                    <div class="contrast-handle-line"></div>
+                                    <div class="contrast-handle">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 18 2 12 8 6"></polyline><polyline points="16 6 22 12 16 18"></polyline></svg>
+                                    </div>
+                                    <div class="contrast-labels">
+                                        <span class="lbl-light">LIGHT</span>
+                                        <span class="lbl-dark">DARK</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Properties Listings Section -->
+        <section id="listings" class="showcase-section">
+            <div class="container">
+                <div class="section-header-row">
+                    <div class="section-header">
+                        <span class="section-subtitle">THE PORTFOLIO</span>
+                        <h2 class="section-title">ACTIVE LISTINGS</h2>
+                    </div>
+                    <div class="gallery-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="villa">Villas</button>
+                        <button class="filter-btn" data-filter="penthouse">Penthouses</button>
+                        <button class="filter-btn" data-filter="pavilion">Pavilions</button>
+                    </div>
+                </div>
+                
+                <!-- Property Portfolio Grid -->
+                <div class="portfolio-grid">
+                    
+                    <!-- Property 1 (Villa) -->
+                    <div class="portfolio-item glass-card reveal-on-scroll" data-category="villa">
+                        <div class="portfolio-img-wrap">
+                            <img src="assets/brutalist_villa.jpg" alt="Villa Brutale" class="portfolio-img">
+                            <div class="portfolio-hover-overlay">
+                                <div class="portfolio-actions">
+                                    <button class="btn-zoom glass-btn-icon" aria-label="Zoom Image">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-meta">
+                            <div class="portfolio-tags">
+                                <span class="p-tag">Zurich, CH</span>
+                                <span class="p-tag">450 SQM</span>
+                            </div>
+                            <h3 class="portfolio-title">Villa Brutale</h3>
+                            <div class="property-specs-glass">
+                                <div class="spec-row">
+                                    <span>Bedrooms: 4</span>
+                                    <span>Bathrooms: 4.5</span>
+                                </div>
+                                <div class="spec-row price-row">
+                                    <span>Price on Request</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property 2 (Penthouse) -->
+                    <div class="portfolio-item glass-card reveal-on-scroll" data-category="penthouse">
+                        <div class="portfolio-img-wrap">
+                            <img src="assets/luxury_interior.jpg" alt="Monolith Penthouse" class="portfolio-img">
+                            <div class="portfolio-hover-overlay">
+                                <div class="portfolio-actions">
+                                    <button class="btn-zoom glass-btn-icon" aria-label="Zoom Image">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-meta">
+                            <div class="portfolio-tags">
+                                <span class="p-tag">Geneva, CH</span>
+                                <span class="p-tag">310 SQM</span>
+                            </div>
+                            <h3 class="portfolio-title">Monolith Penthouse</h3>
+                            <div class="property-specs-glass">
+                                <div class="spec-row">
+                                    <span>Bedrooms: 3</span>
+                                    <span>Bathrooms: 3.5</span>
+                                </div>
+                                <div class="spec-row price-row">
+                                    <span>CHF 7,400,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property 3 (Pavilion) -->
+                    <div class="portfolio-item glass-card reveal-on-scroll" data-category="pavilion">
+                        <div class="portfolio-img-wrap">
+                            <img src="assets/hero_architecture.jpg" alt="Dawn Pavilion" class="portfolio-img">
+                            <div class="portfolio-hover-overlay">
+                                <div class="portfolio-actions">
+                                    <button class="btn-zoom glass-btn-icon" aria-label="Zoom Image">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-meta">
+                            <div class="portfolio-tags">
+                                <span class="p-tag">St. Moritz, CH</span>
+                                <span class="p-tag">280 SQM</span>
+                            </div>
+                            <h3 class="portfolio-title">Dawn Pavilion</h3>
+                            <div class="property-specs-glass">
+                                <div class="spec-row">
+                                    <span>Bedrooms: 2</span>
+                                    <span>Bathrooms: 2.5</span>
+                                </div>
+                                <div class="spec-row price-row">
+                                    <span>CHF 5,800,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Double-Tabbed Sandbox / Lab Section -->
+        <section id="lab" class="lab-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">THE SANDBOX</span>
+                    <h2 class="section-title">INTERACTIVE LAB</h2>
+                </div>
+                
+                <!-- Tab Controls -->
+                <div class="tab-control-bar">
+                    <button class="tab-btn active" data-tab="tab-valuation">Estate Valuation Engine</button>
+                    <button class="tab-btn" data-tab="tab-glassmorphism">Glass Shader Customizer</button>
+                </div>
+                
+                <div class="lab-grid">
+                    
+                    <!-- Tab Panel 1: Valuation Calculator Controls -->
+                    <div class="lab-controls glass-card tab-panel active" id="tab-valuation">
+                        <h3 class="lab-panel-title">Valuation Engine</h3>
+                        <p class="lab-panel-desc">Simulate market evaluation coefficients based on core space parameters. Tweak parameters to get an instant estimated advisory price.</p>
+                        
+                        <div class="control-group">
+                            <div class="control-header">
+                                <label for="areaRange">Estates Area (Sqm)</label>
+                                <span class="control-value" id="areaVal">250 Sqm</span>
+                            </div>
+                            <input type="range" id="areaRange" min="80" max="600" value="250" class="range-slider">
+                        </div>
+
+                        <div class="control-group">
+                            <div class="control-header">
+                                <label for="locationRange">Location Tier</label>
+                                <span class="control-value" id="locationVal">Tier 1</span>
+                            </div>
+                            <input type="range" id="locationRange" min="1" max="3" value="1" class="range-slider">
+                        </div>
+
+                        <div class="control-group">
+                            <div class="control-header">
+                                <label for="specRange">Brutalism Curation Tier</label>
+                                <span class="control-value" id="specVal">Standard Curation</span>
+                            </div>
+                            <input type="range" id="specRange" min="1" max="3" value="2" class="range-slider">
+                        </div>
+                    </div>
+
+                    <!-- Tab Panel 2: Glass Customizer Controls -->
+                    <div class="lab-controls glass-card tab-panel" id="tab-glassmorphism">
+                        <h3 class="lab-panel-title">Shader Coefficients</h3>
+                        <p class="lab-panel-desc">Real-time parameters rendering the CSS glass coefficients behind our layouts. Tweak values to preview the glassmorphism rendering engine.</p>
+                        
+                        <div class="control-group">
+                            <div class="control-header">
+                                <label for="blurRange">Blur Intensity</label>
+                                <span class="control-value" id="blurVal">16px</span>
+                            </div>
+                            <input type="range" id="blurRange" min="0" max="40" value="16" class="range-slider">
+                        </div>
+
+                        <div class="control-group">
+                            <div class="control-header">
+                                <label for="opacityRange">Background Opacity</label>
+                                <span class="control-value" id="opacityVal">0.10</span>
+                            </div>
+                            <input type="range" id="opacityRange" min="0" max="40" value="10" class="range-slider">
+                        </div>
+
+                        <div class="control-group">
+                            <div class="control-header">
+                                <label for="borderRange">Border Contrast</label>
+                                <span class="control-value" id="borderVal">0.15</span>
+                            </div>
+                            <input type="range" id="borderRange" min="5" max="60" value="15" class="range-slider">
+                        </div>
+
+                        <div class="control-group">
+                            <div class="control-header">
+                                <label for="colorToggle">Refraction Tint</label>
+                            </div>
+                            <div class="tint-selector-buttons">
+                                <button class="tint-btn active" data-tint="white">Frosted White</button>
+                                <button class="tint-btn" data-tint="black">Smoked Black</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic Visual Preview Area -->
+                    <div class="lab-preview-container reveal-on-scroll">
+                        <div class="preview-backdrop-circles">
+                            <div class="backdrop-circle p-circle-1"></div>
+                            <div class="backdrop-circle p-circle-2"></div>
+                            <div class="backdrop-circle p-circle-3"></div>
+                            <div class="backdrop-grid-overlay"></div>
+                        </div>
+                        
+                        <!-- Interactive Glass Card updated dynamically -->
+                        <div class="glass-preview-card" id="glassPreviewCard">
+                            <!-- Card Header changing according to active tab -->
+                            <div class="glass-preview-header">
+                                <span class="indicator-dot"></span>
+                                <span class="indicator-text" id="previewPanelHeader">Valuation Render</span>
+                            </div>
+                            
+                            <!-- Dynamic Content Box: Valuation Display -->
+                            <div class="preview-content-panel active" id="content-valuation">
+                                <span class="card-tag">ESTIMATED ASSET PRICE</span>
+                                <div class="valuation-ticker-box">
+                                    <span class="currency-symbol">CHF</span>
+                                    <span class="valuation-number" id="valuationAmount">0</span>
+                                </div>
+                                <p class="valuation-subtext">Calculated using our proprietary Swiss real estate pricing matrix. Standard transaction fee of 1.8% applies.</p>
+                                <a href="#contact" class="btn btn-primary btn-nav btn-schedule-valuation">Schedule Consultation</a>
+                            </div>
+
+                            <!-- Dynamic Content Box: CSS Glass Code Display -->
+                            <div class="preview-content-panel" id="content-glassmorphism">
+                                <h4>KRONOS RENDERING ENGINE</h4>
+                                <p>CSS Glassmorphism is a visually rich web trend. Utilizing backdrop-filters, custom alphas, and precise highlights, we build user interfaces that display depth on top of rich dynamic backgrounds.</p>
+                                
+                                <div class="code-export-box">
+                                    <div class="code-header">
+                                        <span>CSS Variables</span>
+                                        <button class="btn-copy-code" id="btnCopyCode" aria-label="Copy Code">
+                                            <svg class="icon-copy" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                            <span class="copy-text">Copy</span>
+                                        </button>
+                                    </div>
+                                    <pre class="code-block"><code id="cssCodeOutput">
+background: rgba(255, 255, 255, 0.10);
+backdrop-filter: blur(16px);
+border: 1px solid rgba(255, 255, 255, 0.15);
+                                    </code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info reveal-on-scroll">
+                        <span class="section-subtitle">PRIVATE OFFICE</span>
+                        <h2 class="section-title">SECURE ACCESS</h2>
+                        <p class="contact-desc">Enter your requirements below to schedule a private viewing of our portfolio or list your architectural asset with Marc Kronos.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-detail-item">
+                                <span class="item-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                </span>
+                                <div class="item-text">
+                                    <span class="item-label">Secure Line</span>
+                                    <a href="mailto:advisory@kronos.luxury" class="item-value">advisory@kronos.luxury</a>
+                                </div>
+                            </div>
+                            <div class="contact-detail-item">
+                                <span class="item-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                </span>
+                                <div class="item-text">
+                                    <span class="item-label">Private Desk</span>
+                                    <span class="item-value">Bahnhofstrasse 12, Zurich</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Box -->
+                    <div class="contact-form-container glass-card reveal-on-scroll">
+                        <form id="contactForm" class="contact-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" id="contactName" required placeholder=" " class="form-input">
+                                    <label for="contactName" class="form-label">Client Name</label>
+                                    <span class="form-line"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="email" id="contactEmail" required placeholder=" " class="form-input">
+                                    <label for="contactEmail" class="form-label">Secure Email</label>
+                                    <span class="form-line"></span>
+                                </div>
+                            </div>
+                            <div class="form-row select-row">
+                                <div class="form-group">
+                                    <select id="contactInterest" required class="form-input form-select">
+                                        <option value="" disabled selected hidden></option>
+                                        <option value="buy">Acquisition (Buy)</option>
+                                        <option value="sell">Instruction (Sell)</option>
+                                        <option value="valuation">Valuation Advisory</option>
+                                    </select>
+                                    <label for="contactInterest" class="form-label">Nature of Enquiry</label>
+                                    <span class="form-line"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <textarea id="contactMessage" required placeholder=" " class="form-input" rows="3"></textarea>
+                                    <label for="contactMessage" class="form-label">Asset details & Specifications</label>
+                                    <span class="form-line"></span>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                <span class="submit-text">Request Private Callback</span>
+                                <span class="shimmer-effect"></span>
+                            </button>
+                            <div class="form-feedback" id="formFeedback"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-top">
+                <a href="#" class="logo footer-logo">K R O N O S</a>
+                <div class="footer-socials">
+                    <a href="#" class="social-link" aria-label="LinkedIn">LN</a>
+                    <a href="#" class="social-link" aria-label="Instagram">IG</a>
+                    <a href="#" class="social-link" aria-label="Twitter">TW</a>
+                    <a href="#" class="social-link" aria-label="Dribbble">DB</a>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 KRONOS Private Advisory. All rights reserved.</p>
+                <div class="footer-meta-links">
+                    <a href="#" class="footer-meta-link">Privacy Policy</a>
+                    <a href="#" class="footer-meta-link">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Zoom Lightbox Overlay -->
+    <div class="lightbox" id="imageLightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightboxImg">
+        </div>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="main.js"></script>
+</body>
+</html>

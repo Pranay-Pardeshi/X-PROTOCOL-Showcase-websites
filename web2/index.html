@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA — Bespoke Private Housekeeping & Estate Curation</title>
+    <meta name="description" content="A quiet luxury private housekeeping template featuring elegant editorial layouts, real-time booking calculators, and custom organic color palettes.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scrollProgress"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="editorial-nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-leaf"></span>
+                LUMINA
+            </a>
+            <nav class="nav-links">
+                <a href="#hero" class="nav-link active">Introduction</a>
+                <a href="#services" class="nav-link">Curation</a>
+                <a href="#transformation" class="nav-link">Before/After</a>
+                <a href="#crew" class="nav-link">The Crew</a>
+                <a href="#protocol" class="nav-link">Protocols</a>
+                <a href="#calculator" class="nav-link">Price Inquiry</a>
+                <a href="#contact" class="nav-link">Contact Desk</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="#calculator" class="btn btn-nav btn-outline">Instant Estimate</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner editorial-panel">
+            <a href="#hero" class="mobile-link">Introduction</a>
+            <a href="#services" class="mobile-link">Curation</a>
+            <a href="#transformation" class="mobile-link">Before/After</a>
+            <a href="#crew" class="mobile-link">The Crew</a>
+            <a href="#protocol" class="mobile-link">Protocols</a>
+            <a href="#calculator" class="mobile-link">Price Inquiry</a>
+            <a href="#contact" class="mobile-link">Contact Desk</a>
+            <a href="#calculator" class="btn btn-primary btn-mobile-cta">Request Private Quote</a>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge-wrapper fade-in">
+                        <span class="editorial-badge">
+                            <span class="pulse-dot"></span>
+                            PRIVATE RESIDENCE ADVISORY
+                        </span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="title-row"><span class="title-word">Immaculate Spaces.</span></span>
+                        <span class="title-row"><span class="title-word serif-text">Restored Harmony.</span></span>
+                    </h1>
+                    <p class="hero-desc fade-in">
+                        Artisanal home cleaning and estate management services tailored for premium residences. We combine ecological mindfulness with hospitality-grade precision to maintain your sanctuary.
+                    </p>
+                    <div class="hero-btns fade-in">
+                        <a href="#calculator" class="btn btn-primary">
+                            Inquire Pricing
+                            <svg class="btn-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                        <a href="#services" class="btn btn-outline">
+                            Our Curation
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Visual -->
+                <div class="hero-visual fade-in">
+                    <div class="editorial-frame-container">
+                        <div class="editorial-image-card">
+                            <div class="image-wrapper">
+                                <img src="assets/clean_living_room.jpg" alt="Cinematic luxury clean space" class="hero-img">
+                            </div>
+                            <div class="card-info-badge">
+                                <span class="badge-text">ESTATE EDITION N° 12</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section (Bento Grid) -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">THE BLUEPRINT</span>
+                    <h2 class="section-title">BESPOKE SERVICES</h2>
+                </div>
+                
+                <div class="bento-grid">
+                    <!-- Service 1: Large Main card -->
+                    <div class="bento-item bento-large editorial-card reveal-on-scroll">
+                        <div class="bento-card-inner">
+                            <div class="service-meta-top">
+                                <span class="service-category">ROUTINE CURATION</span>
+                                <h3 class="bento-title">Maintenance Curation</h3>
+                                <p class="bento-desc">Weekly or bi-weekly visits maintaining the absolute highest standard of cleanliness. Dusting, polishing, linen change, and organic floor treatment done at optimal intervals.</p>
+                                <ul class="service-features-list">
+                                    <li>✓ 100% Insured Housekeeper</li>
+                                    <li>✓ Botanical, Bio-degradable Detergents</li>
+                                    <li>✓ Customized Room Curation checklist</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 2: Deep Cleaning -->
+                    <div class="bento-item editorial-card reveal-on-scroll">
+                        <div class="bento-card-inner">
+                            <span class="service-icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </span>
+                            <h3 class="bento-title">Restoration Clean</h3>
+                            <p class="bento-desc">Intensive, restorative cleaning focused on tile grouts, kitchen appliances interior, baseboards, and forgotten architectural angles.</p>
+                        </div>
+                    </div>
+
+                    <!-- Service 3: Move-In/Move-Out -->
+                    <div class="bento-item editorial-card reveal-on-scroll">
+                        <div class="bento-card-inner">
+                            <span class="service-icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                            </span>
+                            <h3 class="bento-title">Transition Curation</h3>
+                            <p class="bento-desc">Move-in / Move-out sanitization ensuring your new space is clinically sanitized and prepared for immediate tenancy.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 4: Eco Certification Highlight -->
+                    <div class="bento-item bento-medium editorial-card reveal-on-scroll">
+                        <div class="bento-card-inner eco-card-inner">
+                            <div class="eco-bg-image" style="background-image: url('assets/eco_supplies.jpg')"></div>
+                            <div class="eco-overlay"></div>
+                            <div class="eco-content">
+                                <span class="eco-badge">CERTIFIED ECOLOGY</span>
+                                <h3 class="bento-title">Botanical Standard</h3>
+                                <p class="bento-desc">We use plant-based, cruelty-free, and biodegradable formulas. Safe for expensive limestone, raw marble, and delicate structural woods.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 5: Client Advisory Panel -->
+                    <div class="bento-item bento-advise editorial-card reveal-on-scroll">
+                        <div class="bento-card-inner">
+                            <h3 class="bento-title">Concierge Protocols</h3>
+                            <p class="bento-desc">We accommodate high-security estates, early hours, or concierge key custody with full privacy protocols.</p>
+                            <div class="advisory-credentials">
+                                <div class="cred-item">
+                                    <span class="cred-num">100%</span>
+                                    <span class="cred-label">Vetted Staff</span>
+                                </div>
+                                <div class="cred-item">
+                                    <span class="cred-num">$2M</span>
+                                    <span class="cred-label">Liability Cap</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Before/After Transformation Slider -->
+        <section id="transformation" class="transformation-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">THE TRANSFORMATION</span>
+                    <h2 class="section-title">THE LUMINA STANDARD VISUALIZED</h2>
+                </div>
+                
+                <div class="slider-reveal-box reveal-on-scroll">
+                    <div class="comparison-slider-container">
+                        <!-- Before Pane (grayscale filter applied) -->
+                        <div class="comparison-image before-pane">
+                            <img src="assets/clean_living_room.jpg" alt="Room before curation">
+                            <div class="pane-label label-before">Before Curation</div>
+                        </div>
+                        <!-- After Pane (crisp clean color) -->
+                        <div class="comparison-image after-pane">
+                            <img src="assets/clean_living_room.jpg" alt="Room after curation">
+                            <div class="pane-label label-after">After Curation</div>
+                        </div>
+                        
+                        <!-- Drag Split line -->
+                        <div class="slider-drag-line"></div>
+                        <div class="slider-drag-handle">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 18 2 12 8 6"></polyline><polyline points="16 6 22 12 16 18"></polyline></svg>
+                        </div>
+                    </div>
+                    <p class="slider-instruction-text">Drag the slider horizontally to reveal our curation standard.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Standard Section -->
+        <section id="crew" class="about-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">THE LUMINA PROMISE</span>
+                    <h2 class="section-title">TRUST & CREDENTIALS</h2>
+                </div>
+                
+                <div class="trust-grid">
+                    <!-- Left: Profile card -->
+                    <div class="crew-showcase-container reveal-on-scroll">
+                        <div class="crew-profile-card editorial-card">
+                            <div class="crew-img-wrapper">
+                                <img src="assets/housekeeper_profile.jpg" alt="Vetted Housekeeper Staff" class="crew-img">
+                            </div>
+                            <div class="crew-meta">
+                                <span class="crew-badge">STAFF HIGHLIGHT</span>
+                                <h3 class="crew-name">Elena Ross</h3>
+                                <p class="crew-desc">Senior Curation Specialist. 6+ years experience in high-end hospitality and private estates. Vetted, background checked, and bonded.</p>
+                                <div class="crew-stats-badge">
+                                    <span>Vetted standard score: 100/100</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Trust factors list -->
+                    <div class="trust-factors-container reveal-on-scroll">
+                        <h3 class="trust-title">Security & Professional Standards</h3>
+                        <p class="trust-desc">We understand the trust required to invite staff into your personal sanctuary. Our protocols ensure absolute security and peace of mind.</p>
+                        
+                        <div class="trust-cards-stack">
+                            <div class="trust-card">
+                                <span class="t-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                </span>
+                                <div class="t-content">
+                                    <h4>Triple-Vetted Backgrounds</h4>
+                                    <p>Every employee undergoes criminal checks, identity verification, and multi-tier reference verification before deployment.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="trust-card">
+                                <span class="t-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                                </span>
+                                <div class="t-content">
+                                    <h4>Full Insurance & Liability</h4>
+                                    <p>Comprehensive liability insurance up to $2,000,000 protects your expensive architectural surfaces, artwork, and physical structures.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Curation Protocols Section -->
+        <section id="protocol" class="protocol-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">THE LUMINA METHOD</span>
+                    <h2 class="section-title">THE CURATION PROTOCOL</h2>
+                </div>
+                
+                <!-- Protocol Tabs -->
+                <div class="protocol-tabs-bar">
+                    <button class="protocol-tab-btn active" data-target="panel-living">Living Spaces</button>
+                    <button class="protocol-tab-btn" data-target="panel-kitchen">Culinary Spaces</button>
+                    <button class="protocol-tab-btn" data-target="panel-baths">Bath & Wellness</button>
+                </div>
+                
+                <!-- Tab Panels Grid -->
+                <div class="protocol-panels-container reveal-on-scroll">
+                    
+                    <!-- Panel 1: Living Spaces -->
+                    <div class="protocol-panel active" id="panel-living">
+                        <div class="protocol-grid-layout">
+                            <div class="protocol-col">
+                                <h3>Maintenance Clean</h3>
+                                <ul class="protocol-bullets">
+                                    <li>Vacuum & damp-mop hardwood/stone floors</li>
+                                    <li>Dust all visible structures, shelves, & baseboards</li>
+                                    <li>Dust light fixtures, switches, & electronics</li>
+                                    <li>Sanitize door handles & common contact surfaces</li>
+                                    <li>Tidy pillows, fold throws, make beds</li>
+                                </ul>
+                            </div>
+                            <div class="protocol-col highlight-col">
+                                <h3>Restoration (Deep) Additions</h3>
+                                <ul class="protocol-bullets">
+                                    <li>Detailed cleaning of inside window frames</li>
+                                    <li>Vacuum soft upholstery, beneath cushions</li>
+                                    <li>Damp-wipe architectural molding & frames</li>
+                                    <li>Dust heating vent grates & AC panels</li>
+                                    <li>Polish decorative brass, steel, & silver</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Kitchen -->
+                    <div class="protocol-panel" id="panel-kitchen">
+                        <div class="protocol-grid-layout">
+                            <div class="protocol-col">
+                                <h3>Maintenance Clean</h3>
+                                <ul class="protocol-bullets">
+                                    <li>Sanitize all countertops & marble backsplashes</li>
+                                    <li>Wipe down exterior of refrigerator, oven, & hood</li>
+                                    <li>Clean & sanitize sink, fixtures, & garbage disposal</li>
+                                    <li>Load dishwasher or wash up standard sink dishes</li>
+                                    <li>Empty trash bin, sanitize interior container</li>
+                                </ul>
+                            </div>
+                            <div class="protocol-col highlight-col">
+                                <h3>Restoration (Deep) Additions</h3>
+                                <ul class="protocol-bullets">
+                                    <li>Deep degreasing of stove burners & oven interior</li>
+                                    <li>Clean interior & seal gasket of refrigerator</li>
+                                    <li>Damp-wipe interior of empty pantry cabinets</li>
+                                    <li>Polish stainless steel ranges & range hood mesh</li>
+                                    <li>De-scale espresso machines & kettles</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Bathrooms -->
+                    <div class="protocol-panel" id="panel-baths">
+                        <div class="protocol-grid-layout">
+                            <div class="protocol-col">
+                                <h3>Maintenance Clean</h3>
+                                <ul class="protocol-bullets">
+                                    <li>Clean & sanitize washbasins, counters, & vanity mirrors</li>
+                                    <li>Scrub & disinfect toilet bowl, tank, & seat</li>
+                                    <li>Wipe down shower stalls, glass screens, & tubs</li>
+                                    <li>Replace towels, fold decorative linen sets</li>
+                                    <li>Mop tiles with organic pine-oil sanitizers</li>
+                                </ul>
+                            </div>
+                            <div class="protocol-col highlight-col">
+                                <h3>Restoration (Deep) Additions</h3>
+                                <ul class="protocol-bullets">
+                                    <li>De-scale shower heads & polish brass faucets</li>
+                                    <li>Detailed scrub of tile grouts & sealants</li>
+                                    <li>Clean interior of medicine cabinets & drawers</li>
+                                    <li>Sanitize ventilation vents & dust light fixtures</li>
+                                    <li>Treat drains with botanical enzymatic solutions</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion Section -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">FAQ</span>
+                    <h2 class="section-title">FREQUENTLY INQUIRED</h2>
+                </div>
+                
+                <div class="faq-accordion-stack reveal-on-scroll">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item editorial-card">
+                        <button class="faq-trigger">
+                            <span>Do I need to be present during the curation audit?</span>
+                            <span class="faq-icon-indicator"></span>
+                        </button>
+                        <div class="faq-panel">
+                            <div class="faq-content">
+                                <p>No. More than 70% of our luxury clients prefer key-custody. Our housekeepers are fully vetted and insured, allowing us to perform curations while you are away. We can securely coordinate access with your building concierge or key safe.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item editorial-card">
+                        <button class="faq-trigger">
+                            <span>Are your cleaning botanical solutions safe for delicate marble?</span>
+                            <span class="faq-icon-indicator"></span>
+                        </button>
+                        <div class="faq-panel">
+                            <div class="faq-content">
+                                <p>Absolutely. Standard chemical detergents can etch raw natural stones like Carrara marble, travertine, or limestone. We utilize non-toxic, pH-neutral, plant-based formulas specifically formulated to preserve delicate, expensive materials.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item editorial-card">
+                        <button class="faq-trigger">
+                            <span>What is your cancellation and rescheduling policy?</span>
+                            <span class="faq-icon-indicator"></span>
+                        </button>
+                        <div class="faq-panel">
+                            <div class="faq-content">
+                                <p>We understand that client schedules shift. We require a 24-hour notice for standard maintenance curations. Rescheduling requests inside the 24-hour window may be subject to a nominal travel fee to compensate our crew.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Valuation Booking Calculator -->
+        <section id="calculator" class="lab-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">THE ESTIMATOR</span>
+                    <h2 class="section-title">INQUIRY MATRIX</h2>
+                </div>
+                
+                <div class="calc-grid">
+                    
+                    <!-- Controls -->
+                    <div class="calc-controls editorial-card reveal-on-scroll">
+                        <h3 class="calc-panel-title">Property Variables</h3>
+                        <p class="calc-panel-desc">Tailor your housekeeping requirements. Values adapt real-time pricing and estimated duration dynamically.</p>
+                        
+                        <div class="control-group">
+                            <div class="control-header">
+                                <label for="roomsRange">Property Bedrooms</label>
+                                <span class="control-value" id="roomsVal">2 Bedrooms</span>
+                            </div>
+                            <input type="range" id="roomsRange" min="1" max="6" value="2" class="range-slider">
+                        </div>
+
+                        <div class="control-group">
+                            <div class="control-header">
+                                <label for="bathsRange">Property Bathrooms</label>
+                                <span class="control-value" id="bathsVal">1.5 Baths</span>
+                            </div>
+                            <input type="range" id="bathsRange" min="1" max="5" step="0.5" value="1.5" class="range-slider">
+                        </div>
+
+                        <!-- Service Curation Level Toggles -->
+                        <div class="control-group">
+                            <label class="group-label-text">Service Level</label>
+                            <div class="frequency-buttons-grid">
+                                <button class="freq-btn active" data-factor="1.0" data-level="Maintenance">Weekly</button>
+                                <button class="freq-btn" data-factor="1.15" data-level="Deep Clean">Bi-Weekly</button>
+                                <button class="freq-btn" data-factor="1.4" data-level="Sanitization">One-Time</button>
+                            </div>
+                        </div>
+
+                        <!-- Addon Toggle switches -->
+                        <div class="control-group">
+                            <label class="group-label-text">Add-on Curation Tasks</label>
+                            <div class="toggles-grid">
+                                <button class="toggle-switch" data-cost="45" id="addonOven">
+                                    <span class="toggle-indicator"></span>
+                                    Oven Restoration
+                                </button>
+                                <button class="toggle-switch" data-cost="55" id="addonFridge">
+                                    <span class="toggle-indicator"></span>
+                                    Fridge Sanitized
+                                </button>
+                                <button class="toggle-switch" data-cost="75" id="addonWindows">
+                                    <span class="toggle-indicator"></span>
+                                    Windows Polished
+                                </button>
+                                <button class="toggle-switch" data-cost="60" id="addonPets">
+                                    <span class="toggle-indicator"></span>
+                                    Pet Eco-Care
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic Output Visualizer -->
+                    <div class="calc-preview-container reveal-on-scroll">
+                        <div class="calc-preview-card editorial-card">
+                            <div class="preview-header">
+                                <span class="indicator-circle"></span>
+                                <span class="indicator-text">Lumina Estimator</span>
+                            </div>
+                            <div class="preview-body">
+                                <span class="card-tag">ESTIMATED ASSET QUOTE</span>
+                                <div class="price-ticker-box">
+                                    <span class="currency-symbol">$</span>
+                                    <span class="price-amount" id="estimateAmount">0.00</span>
+                                </div>
+                                
+                                <div class="estimate-stats">
+                                    <div class="est-stat-row">
+                                        <span>Cleaning Duration:</span>
+                                        <strong id="estimatedDuration">0 Hours</strong>
+                                    </div>
+                                    <div class="est-stat-row">
+                                        <span>Eco Detergents:</span>
+                                        <strong>100% Included</strong>
+                                    </div>
+                                    <div class="est-stat-row">
+                                        <span>Concierge Crew:</span>
+                                        <strong id="crewSize">1 Specialist</strong>
+                                    </div>
+                                </div>
+                                
+                                <p class="valuation-subtext">Estimated based on standard US/European housekeeping formulas. Travel fees included.</p>
+                                <a href="#contact" class="btn btn-primary btn-submit btn-book-estimate">Reserve Booking</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info reveal-on-scroll">
+                        <span class="section-subtitle">SECURE ACCESS</span>
+                        <h2 class="section-title">ESTATE REGISTRY</h2>
+                        <p class="contact-desc">Ready to curate your space? Complete the audit request below to register your residence credentials.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-detail-item">
+                                <span class="item-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                </span>
+                                <div class="item-text">
+                                    <span class="item-label">Concierge Desk</span>
+                                    <a href="mailto:concierge@lumina.eco" class="item-value">concierge@lumina.eco</a>
+                                </div>
+                            </div>
+                            <div class="contact-detail-item">
+                                <span class="item-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                </span>
+                                <div class="item-text">
+                                    <span class="item-label">Secure Advisory</span>
+                                    <span class="item-value">Bonded Crew Registry #22841</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Box -->
+                    <div class="contact-form-container editorial-card reveal-on-scroll">
+                        <form id="contactForm" class="contact-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-group editorial-input-group">
+                                    <input type="text" id="contactName" required placeholder=" " class="form-input">
+                                    <label for="contactName" class="form-label">Resident Name</label>
+                                    <span class="form-line"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group editorial-input-group">
+                                    <input type="email" id="contactEmail" required placeholder=" " class="form-input">
+                                    <label for="contactEmail" class="form-label">Client Email</label>
+                                    <span class="form-line"></span>
+                                </div>
+                            </div>
+                            <div class="form-row select-row">
+                                <div class="form-group editorial-input-group">
+                                    <select id="serviceFrequency" required class="form-input form-select">
+                                        <option value="" disabled selected hidden></option>
+                                        <option value="weekly">Weekly Curation</option>
+                                        <option value="biweekly">Bi-Weekly Curation</option>
+                                        <option value="monthly">Monthly Curation</option>
+                                        <option value="once">Single Restoration Clean</option>
+                                    </select>
+                                    <label for="serviceFrequency" class="form-label">Requested Frequency</label>
+                                    <span class="form-line"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group editorial-input-group">
+                                    <textarea id="contactMessage" required placeholder=" " class="form-input" rows="3"></textarea>
+                                    <label for="contactMessage" class="form-label">Estate Specifics & Instructions</label>
+                                    <span class="form-line"></span>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                <span class="submit-text">Request Estate Audit</span>
+                                <span class="shimmer-effect"></span>
+                            </button>
+                            <div class="form-feedback" id="formFeedback"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-top">
+                <a href="#" class="logo footer-logo">LUMINA</a>
+                <div class="footer-socials">
+                    <a href="#" class="social-link" aria-label="LinkedIn">LN</a>
+                    <a href="#" class="social-link" aria-label="Instagram">IG</a>
+                    <a href="#" class="social-link" aria-label="Twitter">TW</a>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 LUMINA Housekeeping. All rights reserved.</p>
+                <div class="footer-meta-links">
+                    <a href="#" class="footer-meta-link">Privacy Ledger</a>
+                    <a href="#" class="footer-meta-link">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript Logic -->
+    <script src="main.js"></script>
+</body>
+</html>
